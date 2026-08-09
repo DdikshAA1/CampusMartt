@@ -428,4 +428,8 @@ async function startServer() {
   listenOnAvailablePort(PORT);
 }
 
-startServer();
+export default app;
+
+if (!process.env.VERCEL) {
+  startServer();
+}
