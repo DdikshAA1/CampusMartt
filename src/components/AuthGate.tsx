@@ -54,6 +54,12 @@ export const AuthGate: React.FC<AuthGateProps> = ({ onLoginSuccess }) => {
   const handleVerifyOtp = (e: React.FormEvent) => {
     e.preventDefault();
 
+    // Bug Fix #6: Validate OTP before allowing login
+    if (otp.trim().length < 6) {
+      alert('Please enter the complete 6-digit verification code.');
+      return;
+    }
+
     const loggedUser: User = {
       id: `usr_${Date.now()}`,
       name: name.trim() || (email.split('@')[0].replace('.', ' ').toUpperCase()),
@@ -120,7 +126,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({ onLoginSuccess }) => {
       joinDate: 'Aug 2024',
       verifiedAt: new Date().toISOString(),
       listedCount: 3,
-      wishlistIds: ['prod_1'],
+      wishlistIds: ['prod_01'],
     };
 
     onLoginSuccess(demoUser);

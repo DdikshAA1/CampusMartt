@@ -8,15 +8,9 @@ import {
   Sparkles,
   Heart,
   Share2,
-  RefreshCw,
-  Gift,
-  Handshake,
-  Tag,
   Star,
   CheckCircle2,
-  AlertTriangle,
   Clock,
-  UserCheck,
 } from 'lucide-react';
 import { Product, User } from '../types';
 import { QRCodeModal } from './QRCodeModal';

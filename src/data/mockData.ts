@@ -608,6 +608,9 @@ export const mockLostFound = sampleLostFound;
 export const mockRoommates = sampleRoommates;
 export const mockTeammates = sampleTeammates;
 
+// Bug Fix #11: Proper deduplicated user list for AdminDashboard
+export const mockUsers: User[] = [currentUser, adminUser];
+
 export const mockChatThreads = [
   {
     id: 'thread_1',

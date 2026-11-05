@@ -4,12 +4,7 @@ import {
   MapPin,
   ShieldCheck,
   Scale,
-  RefreshCw,
-  Gift,
-  Handshake,
-  Tag,
   Eye,
-  CheckCircle,
   Sparkles,
 } from 'lucide-react';
 import { Product } from '../types';

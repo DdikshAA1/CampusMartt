@@ -8,28 +8,32 @@ import {
   Handshake,
   Tag,
   Zap,
-  CheckCircle2,
+  PlusCircle,
 } from 'lucide-react';
 import { TransactionType, ProductCategory } from '../types';
 
 interface HeroBannerProps {
-  selectedTransactionType: string;
-  setSelectedTransactionType: (type: string) => void;
-  selectedCategory: string;
-  setSelectedCategory: (category: string) => void;
-  searchQuery: string;
-  setSearchQuery: (q: string) => void;
-  triggerAISearch: () => void;
+  selectedTransactionType?: string;
+  setSelectedTransactionType?: (type: string) => void;
+  selectedCategory?: string;
+  setSelectedCategory?: (category: string) => void;
+  searchQuery?: string;
+  setSearchQuery?: (q: string) => void;
+  triggerAISearch?: () => void;
+  onSearch?: (query: string) => void;
+  onPostClick?: () => void;
 }
 
 export const HeroBanner: React.FC<HeroBannerProps> = ({
-  selectedTransactionType,
+  selectedTransactionType = 'all',
   setSelectedTransactionType,
-  selectedCategory,
+  selectedCategory = 'all',
   setSelectedCategory,
-  searchQuery,
+  searchQuery = '',
   setSearchQuery,
   triggerAISearch,
+  onSearch,
+  onPostClick,
 }) => {
   const categories: ProductCategory[] = [
     'Books',
@@ -94,15 +98,24 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
           </div>
 
           <div className="flex flex-col sm:flex-row md:flex-col gap-3 shrink-0 w-full md:w-auto">
+            {onPostClick && (
+              <button
+                onClick={onPostClick}
+                className="px-6 py-3 bg-gradient-to-r from-indigo-500 to-teal-500 text-white rounded-xl font-semibold shadow-lg shadow-indigo-500/25 hover:from-indigo-400 hover:to-teal-400 transition-all text-xs sm:text-sm flex items-center justify-center space-x-2"
+              >
+                <PlusCircle className="w-4 h-4" />
+                <span>Post Item Now</span>
+              </button>
+            )}
             <button
               onClick={() => {
                 const input = document.querySelector('input[type="text"]') as HTMLInputElement;
                 if (input) input.focus();
               }}
-              className="px-6 py-3 bg-indigo-500 text-white rounded-xl font-semibold shadow-lg shadow-indigo-500/25 hover:bg-indigo-400 transition-all text-xs sm:text-sm flex items-center justify-center space-x-2"
+              className="px-6 py-3 bg-white/10 hover:bg-white/20 text-white border border-white/15 rounded-xl font-semibold transition-all text-xs sm:text-sm flex items-center justify-center space-x-2"
             >
               <Sparkles className="w-4 h-4 text-cyan-300" />
-              <span>Explore AI Matches</span>
+              <span>Explore AI Search</span>
             </button>
           </div>
         </div>
@@ -112,7 +125,8 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
           <form
             onSubmit={(e) => {
               e.preventDefault();
-              triggerAISearch();
+              if (triggerAISearch) triggerAISearch();
+              else if (onSearch) onSearch(searchQuery);
             }}
             className="bg-white/5 p-2 rounded-2xl border border-white/10 shadow-xl flex flex-col sm:flex-row items-center gap-2 backdrop-blur-md"
           >
@@ -121,7 +135,7 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
               <input
                 type="text"
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
+                onChange={(e) => setSearchQuery?.(e.target.value)}
                 placeholder='AI Smart Search (e.g. "DSA books", "Scientific Calculator", "Block B Roommate")'
                 className="w-full bg-[#0A0B10]/80 text-white text-sm placeholder-slate-500 rounded-xl pl-10 pr-3 py-2 border border-white/10 focus:outline-none focus:border-indigo-500 transition-all"
               />
@@ -142,8 +156,9 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
               <button
                 key={prompt}
                 onClick={() => {
-                  setSearchQuery(prompt);
-                  triggerAISearch();
+                  setSearchQuery?.(prompt);
+                  if (triggerAISearch) triggerAISearch();
+                  else if (onSearch) onSearch(prompt);
                 }}
                 className="bg-white/5 hover:bg-white/10 text-indigo-300 border border-white/10 px-2.5 py-1 rounded-full shrink-0 transition-all"
               >
@@ -161,7 +176,7 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
             return (
               <button
                 key={type.id}
-                onClick={() => setSelectedTransactionType(type.id)}
+                onClick={() => setSelectedTransactionType?.(type.id)}
                 className={`px-4 py-2 rounded-full text-xs font-bold flex items-center space-x-2 transition-all ${
                   isSelected
                     ? 'bg-indigo-500 text-white shadow-lg shadow-indigo-500/25 border border-indigo-400/30'
@@ -178,7 +193,7 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
         {/* Categories Bar */}
         <div className="flex items-center space-x-2 overflow-x-auto pb-1 scrollbar-none">
           <button
-            onClick={() => setSelectedCategory('all')}
+            onClick={() => setSelectedCategory?.('all')}
             className={`px-3.5 py-1.5 rounded-full text-xs font-semibold shrink-0 transition-all ${
               selectedCategory === 'all'
                 ? 'bg-white text-slate-950 font-bold shadow'
@@ -190,7 +205,7 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
           {categories.map((cat) => (
             <button
               key={cat}
-              onClick={() => setSelectedCategory(cat)}
+              onClick={() => setSelectedCategory?.(cat)}
               className={`px-3.5 py-1.5 rounded-full text-xs font-medium shrink-0 transition-all ${
                 selectedCategory === cat
                   ? 'bg-indigo-500 text-white font-bold shadow-lg shadow-indigo-500/20'

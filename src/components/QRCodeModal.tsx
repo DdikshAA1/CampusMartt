@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, QrCode, ShieldCheck, MapPin, CheckCircle2, Download, Share2 } from 'lucide-react';
+import { X, QrCode, ShieldCheck, MapPin } from 'lucide-react';
 import { Product, User } from '../types';
 
 interface QRCodeModalProps {

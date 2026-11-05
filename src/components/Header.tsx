@@ -19,7 +19,6 @@ import {
   HelpCircle,
   ChevronDown,
   LogOut,
-  SlidersHorizontal,
 } from 'lucide-react';
 import { User, NotificationItem, Role } from '../types';
 
@@ -83,7 +82,7 @@ export const Header: React.FC<HeaderProps> = ({
     id: 'guest',
     name: 'Verified Student',
     email: 'student@campus.edu',
-    college: 'National Institute of Technology Campus',
+    college: 'SDGI GLOBAL UNIVERSITY (GHAZIABAD)',
     department: 'Computer Science & Engineering',
     semester: '6th Semester',
     role: role || 'student',
@@ -129,22 +128,20 @@ export const Header: React.FC<HeaderProps> = ({
           <div className="flex items-center space-x-1 bg-white/5 rounded-full p-0.5 border border-white/10">
             <button
               onClick={() => handleRoleSwitch('student')}
-              className={`px-2.5 py-0.5 rounded-full font-medium transition-all text-[11px] flex items-center space-x-1 ${
-                currentUser.role === 'student'
-                  ? 'bg-indigo-500 text-white shadow-lg shadow-indigo-500/20'
-                  : 'text-slate-400 hover:text-white'
-              }`}
+              className={`px-2.5 py-0.5 rounded-full font-medium transition-all text-[11px] flex items-center space-x-1 ${currentUser.role === 'student'
+                ? 'bg-indigo-500 text-white shadow-lg shadow-indigo-500/20'
+                : 'text-slate-400 hover:text-white'
+                }`}
             >
               <UserCheck className="w-3 h-3" />
               <span>Student View</span>
             </button>
             <button
               onClick={() => handleRoleSwitch('admin')}
-              className={`px-2.5 py-0.5 rounded-full font-medium transition-all text-[11px] flex items-center space-x-1 ${
-                currentUser.role === 'admin'
-                  ? 'bg-amber-600 text-white shadow'
-                  : 'text-slate-400 hover:text-white'
-              }`}
+              className={`px-2.5 py-0.5 rounded-full font-medium transition-all text-[11px] flex items-center space-x-1 ${currentUser.role === 'admin'
+                ? 'bg-amber-600 text-white shadow'
+                : 'text-slate-400 hover:text-white'
+                }`}
             >
               <ShieldCheck className="w-3 h-3" />
               <span>Admin Console</span>
@@ -181,14 +178,14 @@ export const Header: React.FC<HeaderProps> = ({
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                triggerAISearch();
+                triggerAISearch?.();
               }}
               className="relative flex items-center"
             >
               <input
                 type="text"
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
+                onChange={(e) => setSearchQuery?.(e.target.value)}
                 placeholder="Search 'DSA notes', 'Casio calculator', or 'Roommate'..."
                 className="w-full bg-white/5 border border-white/10 text-white text-sm placeholder-slate-500 rounded-full py-2 px-10 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all"
               />
@@ -232,11 +229,10 @@ export const Header: React.FC<HeaderProps> = ({
             {/* Wishlist Button */}
             <button
               onClick={() => setActiveTab('wishlist')}
-              className={`relative p-2 rounded-xl border transition ${
-                activeTab === 'wishlist'
-                  ? 'bg-rose-500/20 border-rose-500/40 text-rose-300'
-                  : 'bg-white/5 hover:bg-white/10 border-white/10 text-slate-300'
-              }`}
+              className={`relative p-2 rounded-xl border transition ${activeTab === 'wishlist'
+                ? 'bg-rose-500/20 border-rose-500/40 text-rose-300'
+                : 'bg-white/5 hover:bg-white/10 border-white/10 text-slate-300'
+                }`}
               title="Saved Wishlist"
             >
               <Heart className="w-4 h-4 text-rose-400" />
@@ -338,7 +334,7 @@ export const Header: React.FC<HeaderProps> = ({
                     {currentUser.role === 'admin' && (
                       <button
                         onClick={() => {
-                          setActiveTab('admin_dashboard');
+                          setActiveTab('admin');
                           setShowProfileMenu(false);
                         }}
                         className="w-full text-left px-4 py-2 text-xs bg-amber-500/10 text-amber-300 hover:bg-amber-500/20 flex items-center space-x-2"
@@ -389,11 +385,10 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 key={item.id}
                 onClick={() => setActiveTab(item.id)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center space-x-1.5 transition shrink-0 ${
-                  isActive
-                    ? 'bg-indigo-500 text-white shadow-lg shadow-indigo-500/20 border border-indigo-400/30'
-                    : 'bg-white/5 text-slate-400 border border-white/5 hover:text-white hover:bg-white/10'
-                }`}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center space-x-1.5 transition shrink-0 ${isActive
+                  ? 'bg-indigo-500 text-white shadow-lg shadow-indigo-500/20 border border-indigo-400/30'
+                  : 'bg-white/5 text-slate-400 border border-white/5 hover:text-white hover:bg-white/10'
+                  }`}
               >
                 <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-white' : 'text-slate-400'}`} />
                 <span>{item.label}</span>
@@ -404,11 +399,10 @@ export const Header: React.FC<HeaderProps> = ({
           {currentUser.role === 'admin' && (
             <button
               onClick={() => setActiveTab('admin')}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-bold flex items-center space-x-1.5 transition shrink-0 ${
-                activeTab === 'admin'
-                  ? 'bg-amber-600 text-white shadow'
-                  : 'bg-amber-500/10 text-amber-300 border border-amber-500/20 hover:bg-amber-500/20'
-              }`}
+              className={`px-3.5 py-1.5 rounded-full text-xs font-bold flex items-center space-x-1.5 transition shrink-0 ${activeTab === 'admin'
+                ? 'bg-amber-600 text-white shadow'
+                : 'bg-amber-500/10 text-amber-300 border border-amber-500/20 hover:bg-amber-500/20'
+                }`}
             >
               <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />
               <span>Admin Console</span>

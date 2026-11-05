@@ -3,14 +3,8 @@ import {
   X,
   Sparkles,
   ShieldCheck,
-  AlertTriangle,
-  Upload,
   Plus,
-  CheckCircle2,
-  MapPin,
-  Tag,
   DollarSign,
-  Info,
 } from 'lucide-react';
 import { Product, ProductCategory, ProductCondition, TransactionType, User } from '../types';
 

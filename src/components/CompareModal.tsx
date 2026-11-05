@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, Scale, Trash2, CheckCircle2, MapPin, Tag } from 'lucide-react';
+import { X, Scale, Trash2 } from 'lucide-react';
 import { Product } from '../types';
 
 interface CompareModalProps {
