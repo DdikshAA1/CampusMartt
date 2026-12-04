@@ -192,23 +192,23 @@ export const CreateListingModal: React.FC<CreateListingModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-      <div className="bg-slate-900 border border-slate-700/80 rounded-3xl max-w-2xl w-full text-slate-100 shadow-2xl relative my-auto overflow-hidden animate-in fade-in zoom-in duration-200">
+    <div className="fixed inset-0 z-50 bg-zinc-950/45 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+      <div className="bg-white border border-zinc-200 rounded-2xl max-w-2xl w-full text-zinc-900 shadow-xl relative my-auto overflow-hidden animate-in fade-in zoom-in duration-200">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-slate-900/90">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-200 bg-white">
           <div className="flex items-center space-x-2">
-            <div className="p-2 rounded-xl bg-indigo-600/20 text-indigo-400 border border-indigo-500/30">
+            <div className="p-2 rounded-xl bg-zinc-100 text-teal-700 border border-zinc-200">
               <Plus className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-lg font-bold text-white">Post an Item on CampusMart</h2>
-              <p className="text-xs text-slate-400">Verified student-to-student marketplace</p>
+              <h2 className="text-lg font-bold text-zinc-900">Post an Item on CampusMart</h2>
+              <p className="text-xs text-zinc-500">Verified student-to-student marketplace</p>
             </div>
           </div>
 
           <button
             onClick={onClose}
-            className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition"
+            className="p-2 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-600 transition"
           >
             <X className="w-5 h-5" />
           </button>
@@ -218,7 +218,7 @@ export const CreateListingModal: React.FC<CreateListingModalProps> = ({
         <form onSubmit={handleSubmit} className="p-6 space-y-4 max-h-[78vh] overflow-y-auto">
           {/* Title */}
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">
+            <label className="block text-xs font-semibold text-zinc-600 mb-1">
               Product Title *
             </label>
             <input
@@ -227,18 +227,18 @@ export const CreateListingModal: React.FC<CreateListingModalProps> = ({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. Casio FX-991EX Calculator / DSA Book 3rd Sem"
-              className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-indigo-500"
+              className="w-full bg-zinc-100 border border-zinc-200 rounded-xl px-3.5 py-2 text-sm text-zinc-900 focus:outline-none focus:border-zinc-900"
             />
           </div>
 
           {/* Category & Condition */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">Category</label>
+              <label className="block text-xs font-semibold text-zinc-600 mb-1">Category</label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value as ProductCategory)}
-                className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500"
+                className="w-full bg-zinc-100 border border-zinc-200 rounded-xl px-3 py-2 text-sm text-zinc-900 focus:outline-none focus:border-zinc-900"
               >
                 {categories.map((cat) => (
                   <option key={cat} value={cat}>
@@ -249,11 +249,11 @@ export const CreateListingModal: React.FC<CreateListingModalProps> = ({
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">Condition</label>
+              <label className="block text-xs font-semibold text-zinc-600 mb-1">Condition</label>
               <select
                 value={condition}
                 onChange={(e) => setCondition(e.target.value as ProductCondition)}
-                className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500"
+                className="w-full bg-zinc-100 border border-zinc-200 rounded-xl px-3 py-2 text-sm text-zinc-900 focus:outline-none focus:border-zinc-900"
               >
                 <option value="New">Brand New</option>
                 <option value="Like New">Like New (Mint Condition)</option>
@@ -265,7 +265,7 @@ export const CreateListingModal: React.FC<CreateListingModalProps> = ({
 
           {/* Transaction Options checkboxes */}
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+            <label className="block text-xs font-semibold text-zinc-600 mb-1.5">
               Transaction Mode (Select all that apply)
             </label>
             <div className="flex flex-wrap gap-2">
@@ -281,8 +281,8 @@ export const CreateListingModal: React.FC<CreateListingModalProps> = ({
                   onClick={() => toggleTransactionType(item.type as TransactionType)}
                   className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${
                     transactionTypes.includes(item.type as TransactionType)
-                      ? 'bg-indigo-600 border-indigo-500 text-white'
-                      : 'bg-slate-800 border-slate-700 text-slate-400 hover:text-white'
+                      ? 'bg-zinc-900 border-zinc-900 text-white'
+                      : 'bg-zinc-100 border-zinc-200 text-zinc-500 hover:text-zinc-950'
                   }`}
                 >
                   {item.label}
@@ -292,10 +292,10 @@ export const CreateListingModal: React.FC<CreateListingModalProps> = ({
           </div>
 
           {/* Pricing fields */}
-          <div className="p-4 bg-slate-800/80 rounded-2xl border border-slate-700/80 space-y-3">
+          <div className="p-4 bg-zinc-50 rounded-2xl border border-zinc-200 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-white flex items-center space-x-1">
-                <DollarSign className="w-4 h-4 text-emerald-400" />
+              <span className="text-xs font-bold text-zinc-900 flex items-center space-x-1">
+                <DollarSign className="w-4 h-4 text-emerald-700" />
                 <span>Pricing & Smart AI Estimate</span>
               </span>
 
@@ -303,40 +303,40 @@ export const CreateListingModal: React.FC<CreateListingModalProps> = ({
                 type="button"
                 onClick={handleAiPriceSuggest}
                 disabled={isAiEstimatingPrice}
-                className="bg-indigo-950 hover:bg-indigo-900 text-indigo-300 border border-indigo-700/60 px-3 py-1 rounded-xl text-xs font-semibold flex items-center space-x-1 transition"
+                className="bg-zinc-100 hover:bg-zinc-200 text-teal-800 border border-teal-200 px-3 py-1 rounded-xl text-xs font-semibold flex items-center space-x-1 transition"
               >
-                <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
+                <Sparkles className="w-3.5 h-3.5 text-teal-700" />
                 <span>{isAiEstimatingPrice ? 'Estimating...' : 'AI Price Estimate'}</span>
               </button>
             </div>
 
             {aiPriceResult && (
-              <div className="bg-indigo-900/30 p-3 rounded-xl border border-indigo-500/40 text-xs text-slate-200">
-                <p className="font-bold text-emerald-400">
+              <div className="bg-teal-50 p-3 rounded-xl border border-zinc-200 text-xs text-zinc-800">
+                <p className="font-bold text-emerald-700">
                   AI Fair Price Suggestion: ₹{aiPriceResult.recommendedPrice} (Range: ₹
                   {aiPriceResult.minPrice} - ₹{aiPriceResult.maxPrice})
                 </p>
-                <p className="text-[11px] text-slate-300 mt-0.5">{aiPriceResult.reasoning}</p>
+                <p className="text-[11px] text-zinc-600 mt-0.5">{aiPriceResult.reasoning}</p>
               </div>
             )}
 
             {!transactionTypes.includes('donate') && (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-300 mb-1">
+                  <label className="block text-[11px] font-semibold text-zinc-600 mb-1">
                     Selling Price (₹)
                   </label>
                   <input
                     type="number"
                     value={sellingPrice}
                     onChange={(e) => setSellingPrice(Number(e.target.value))}
-                    className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-sm text-white focus:outline-none focus:border-indigo-500"
+                    className="w-full bg-white border border-zinc-200 rounded-xl px-3 py-1.5 text-sm text-zinc-900 focus:outline-none focus:border-zinc-900"
                   />
                 </div>
 
                 {transactionTypes.includes('rent') && (
                   <div>
-                    <label className="block text-[11px] font-semibold text-amber-400 mb-1">
+                    <label className="block text-[11px] font-semibold text-amber-700 mb-1">
                       Rent Fee (₹ / {rentPeriod})
                     </label>
                     <div className="flex gap-1">
@@ -344,14 +344,14 @@ export const CreateListingModal: React.FC<CreateListingModalProps> = ({
                         type="number"
                         value={rentPrice}
                         onChange={(e) => setRentPrice(Number(e.target.value))}
-                        className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-sm text-white focus:outline-none focus:border-indigo-500"
+                        className="w-full bg-white border border-zinc-200 rounded-xl px-3 py-1.5 text-sm text-zinc-900 focus:outline-none focus:border-zinc-900"
                       />
                       <select
                         value={rentPeriod}
                         onChange={(e) =>
                           setRentPeriod(e.target.value as 'day' | 'month' | 'semester')
                         }
-                        className="bg-slate-900 border border-slate-700 rounded-xl text-xs text-white px-2"
+                        className="bg-white border border-zinc-200 rounded-xl text-xs text-zinc-900 px-2"
                       >
                         <option value="month">/mo</option>
                         <option value="semester">/sem</option>
@@ -365,7 +365,7 @@ export const CreateListingModal: React.FC<CreateListingModalProps> = ({
 
             {transactionTypes.includes('exchange') && (
               <div>
-                <label className="block text-[11px] font-semibold text-purple-300 mb-1">
+                <label className="block text-[11px] font-semibold text-zinc-700 mb-1">
                   What would you accept in exchange?
                 </label>
                 <input
@@ -373,7 +373,7 @@ export const CreateListingModal: React.FC<CreateListingModalProps> = ({
                   value={exchangeTarget}
                   onChange={(e) => setExchangeTarget(e.target.value)}
                   placeholder="e.g. Mechanical Keyboard, Gate CS Papers, Electric Kettle"
-                  className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none"
+                  className="w-full bg-white border border-zinc-200 rounded-xl px-3 py-1.5 text-xs text-zinc-900 focus:outline-none"
                 />
               </div>
             )}
@@ -381,13 +381,13 @@ export const CreateListingModal: React.FC<CreateListingModalProps> = ({
 
           {/* Pickup Location */}
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">
+            <label className="block text-xs font-semibold text-zinc-600 mb-1">
               Campus Pickup Location
             </label>
             <select
               value={pickupLocation}
               onChange={(e) => setPickupLocation(e.target.value)}
-              className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500"
+              className="w-full bg-zinc-100 border border-zinc-200 rounded-xl px-3 py-2 text-sm text-zinc-900 focus:outline-none focus:border-zinc-900"
             >
               {campusLocations.map((loc) => (
                 <option key={loc} value={loc}>
@@ -399,7 +399,7 @@ export const CreateListingModal: React.FC<CreateListingModalProps> = ({
 
           {/* Description */}
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">
+            <label className="block text-xs font-semibold text-zinc-600 mb-1">
               Item Description & Notes
             </label>
             <textarea
@@ -408,19 +408,19 @@ export const CreateListingModal: React.FC<CreateListingModalProps> = ({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Mention age, usage history, included accessories, or reasons for selling..."
-              className="w-full bg-slate-800 border border-slate-700 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-indigo-500"
+              className="w-full bg-zinc-100 border border-zinc-200 rounded-xl p-3 text-xs text-zinc-900 focus:outline-none focus:border-zinc-900"
             />
           </div>
 
           {/* Image URL / Simulator */}
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">Image URL</label>
+            <label className="block text-xs font-semibold text-zinc-600 mb-1">Image URL</label>
             <input
               type="text"
               value={imageUrl}
               onChange={(e) => setImageUrl(e.target.value)}
               placeholder="https://..."
-              className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-slate-300 focus:outline-none"
+              className="w-full bg-zinc-100 border border-zinc-200 rounded-xl px-3 py-1.5 text-xs text-zinc-600 focus:outline-none"
             />
           </div>
 
@@ -430,9 +430,9 @@ export const CreateListingModal: React.FC<CreateListingModalProps> = ({
               type="button"
               onClick={handleAiFraudCheck}
               disabled={isCheckingFraud}
-              className="w-full bg-slate-800 hover:bg-slate-700 text-indigo-300 border border-indigo-500/40 py-2 rounded-xl text-xs font-semibold flex items-center justify-center space-x-1.5 transition"
+              className="w-full bg-zinc-100 hover:bg-zinc-200 text-teal-800 border border-zinc-200 py-2 rounded-xl text-xs font-semibold flex items-center justify-center space-x-1.5 transition"
             >
-              <ShieldCheck className="w-4 h-4 text-emerald-400" />
+              <ShieldCheck className="w-4 h-4 text-emerald-700" />
               <span>{isCheckingFraud ? 'Scanning Listing...' : 'Run AI Fraud & Safety Scan'}</span>
             </button>
 
@@ -440,8 +440,8 @@ export const CreateListingModal: React.FC<CreateListingModalProps> = ({
               <div
                 className={`mt-2 p-3 rounded-xl border text-xs ${
                   fraudResult.isSuspicious
-                    ? 'bg-rose-950/40 border-rose-500/50 text-rose-200'
-                    : 'bg-emerald-950/40 border-emerald-500/50 text-emerald-200'
+                    ? 'bg-rose-50 border-rose-200 text-rose-900'
+                    : 'bg-emerald-50 border-emerald-200 text-emerald-900'
                 }`}
               >
                 <p className="font-bold">
@@ -455,11 +455,11 @@ export const CreateListingModal: React.FC<CreateListingModalProps> = ({
           </div>
 
           {/* Submit */}
-          <div className="pt-3 border-t border-slate-800 flex items-center justify-end space-x-3">
+          <div className="pt-3 border-t border-zinc-200 flex items-center justify-end space-x-3">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-xs font-semibold text-slate-400 hover:text-white transition"
+              className="px-4 py-2 text-xs font-semibold text-zinc-500 hover:text-zinc-950 transition"
             >
               Cancel
             </button>

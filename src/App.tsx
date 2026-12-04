@@ -312,7 +312,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-indigo-500 selection:text-white">
+    <div className="min-h-screen bg-[#f7f7f8] text-zinc-900 flex flex-col font-sans selection:bg-zinc-900 selection:text-white">
 
       {/* Top Main Navigation Header */}
 
@@ -350,25 +350,18 @@ export default function App() {
         {activeTab === 'marketplace' && (
           <div className="space-y-8">
 
-            {/* Hero AI Search Section */}
+            {/* Hero Section */}
             <HeroBanner
-              selectedTransactionType={selectedTransactionType}
-              setSelectedTransactionType={(type) => setSelectedTransactionType(type as any)}
-              selectedCategory={selectedCategory === 'All' ? 'all' : selectedCategory}
-              setSelectedCategory={(cat) => setSelectedCategory(cat === 'all' ? 'All' : (cat as ProductCategory))}
-              searchQuery={searchQuery}
-              setSearchQuery={setSearchQuery}
-              triggerAISearch={() => handleAiSmartSearch(searchQuery)}
-              onSearch={handleAiSmartSearch}
               onPostClick={() => setShowCreateModal(true)}
+              onOpenAIChat={() => setIsAIChatOpen(true)}
             />
 
             {/* AI Summary Banner if query active */}
             {aiSearchSummary && (
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="bg-indigo-950/60 border border-indigo-500/40 p-4 rounded-2xl flex items-center justify-between text-xs text-indigo-200">
+                <div className="bg-teal-50 border border-teal-200 px-4 py-3 rounded-xl flex items-center justify-between text-xs text-teal-900">
                   <div className="flex items-center space-x-2">
-                    <Sparkles className="w-4 h-4 text-cyan-400 shrink-0" />
+                    <Sparkles className="w-4 h-4 text-teal-700 shrink-0" />
                     <span>{aiSearchSummary}</span>
                   </div>
                   <button
@@ -376,19 +369,19 @@ export default function App() {
                       setSearchQuery('');
                       setAiSearchSummary(null);
                     }}
-                    className="text-slate-400 hover:text-white font-semibold"
+                    className="text-teal-700 hover:text-teal-950 font-semibold cursor-pointer"
                   >
-                    Clear Filter
+                    Clear
                   </button>
                 </div>
               </div>
             )}
 
             {/* Main Marketplace Controls & Grid */}
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
 
               {/* Filter Controls Bar */}
-              <div className="bg-slate-900/90 p-4 rounded-2xl border border-slate-800 flex flex-col lg:flex-row items-center justify-between gap-4 shadow-md">
+              <div className="bg-white p-3 rounded-xl border border-zinc-200 flex flex-col lg:flex-row items-center justify-between gap-3">
 
                 {/* Categories Horizontal Scroll */}
                 <div className="flex items-center space-x-1.5 overflow-x-auto w-full lg:w-auto scrollbar-none pb-1 lg:pb-0">
@@ -396,9 +389,9 @@ export default function App() {
                     <button
                       key={cat}
                       onClick={() => setSelectedCategory(cat)}
-                      className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold shrink-0 transition ${selectedCategory === cat
-                        ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30'
-                        : 'bg-slate-800 text-slate-400 hover:text-white hover:bg-slate-700'
+                      className={`px-3 py-1.5 rounded-lg text-xs font-medium shrink-0 transition-colors cursor-pointer ${selectedCategory === cat
+                        ? 'bg-zinc-900 text-white'
+                        : 'bg-zinc-100 text-zinc-600 hover:text-zinc-950 hover:bg-zinc-200/70'
                         }`}
                     >
                       {cat}
@@ -407,10 +400,10 @@ export default function App() {
                 </div>
 
                 {/* Right Filter Chips: Transaction Mode & Sorting */}
-                <div className="flex items-center space-x-3 w-full lg:w-auto justify-between lg:justify-end shrink-0">
+                <div className="flex items-center space-x-2.5 w-full lg:w-auto justify-between lg:justify-end shrink-0">
 
                   {/* Transaction Types */}
-                  <div className="flex bg-slate-800 p-1 rounded-xl border border-slate-700 text-xs font-semibold">
+                  <div className="flex bg-zinc-100 p-1 rounded-lg text-xs font-medium">
                     {[
                       { type: 'all', label: 'All' },
                       { type: 'buy', label: 'Buy' },
@@ -421,9 +414,9 @@ export default function App() {
                       <button
                         key={item.type}
                         onClick={() => setSelectedTransactionType(item.type as any)}
-                        className={`px-2.5 py-1 rounded-lg transition ${selectedTransactionType === item.type
-                          ? 'bg-indigo-600 text-white'
-                          : 'text-slate-400 hover:text-white'
+                        className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${selectedTransactionType === item.type
+                          ? 'bg-white text-zinc-950 shadow-xs'
+                          : 'text-zinc-500 hover:text-zinc-900'
                           }`}
                       >
                         {item.label}
@@ -435,7 +428,7 @@ export default function App() {
                   <select
                     value={sortBy}
                     onChange={(e) => setSortBy(e.target.value as any)}
-                    className="bg-slate-800 text-xs text-slate-200 border border-slate-700 rounded-xl px-3 py-1.5 focus:outline-none focus:border-indigo-500"
+                    className="bg-white text-xs text-zinc-700 border border-zinc-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-zinc-400 cursor-pointer"
                   >
                     <option value="popular">Most Popular</option>
                     <option value="price-low">Price: Low to High</option>
@@ -446,7 +439,7 @@ export default function App() {
               </div>
 
               {/* Product Cards Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
                 {sortedProducts.map((product) => (
                   <ProductCard
                     key={product.id}
@@ -461,18 +454,18 @@ export default function App() {
                 ))}
               </div>
               {sortedProducts.length === 0 && (
-                <div className="text-center py-16 bg-slate-900/40 rounded-3xl border border-slate-800 space-y-3">
-                  <ShoppingBag className="w-12 h-12 text-slate-600 mx-auto" />
-                  <h3 className="text-lg font-bold text-white">No Campus Listings Match Your Search</h3>
-                  <p className="text-xs text-slate-400 max-w-sm mx-auto">
-                    Be the first student to list an item in this category or search using natural language!
+                <div className="text-center py-16 bg-white rounded-2xl border border-zinc-200 space-y-3">
+                  <ShoppingBag className="w-10 h-10 text-zinc-300 mx-auto" />
+                  <h3 className="text-base font-semibold text-zinc-900">No listings match your filter</h3>
+                  <p className="text-xs text-zinc-500 max-w-sm mx-auto">
+                    Try clearing your search or list the first item in this category.
                   </p>
                   <button
                     onClick={() => setShowCreateModal(true)}
-                    className="bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs px-5 py-2.5 rounded-xl transition shadow-lg mt-2 inline-flex items-center space-x-1.5"
+                    className="bg-zinc-900 hover:bg-zinc-800 text-white font-medium text-xs px-4 py-2 rounded-lg transition-colors mt-2 inline-flex items-center space-x-1.5 cursor-pointer"
                   >
                     <Plus className="w-4 h-4" />
-                    <span>Post Item Now</span>
+                    <span>List an Item</span>
                   </button>
                 </div>
               )}
@@ -545,28 +538,28 @@ export default function App() {
         {/* Wishlist View */}
         {activeTab === 'wishlist' && (
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between border-b border-zinc-200 pb-5">
               <div className="flex items-center space-x-3">
-                <div className="p-2.5 rounded-2xl bg-rose-500/20 text-rose-400 border border-rose-500/30">
+                <div className="p-2 rounded-xl bg-rose-50 text-rose-600 border border-rose-200">
                   <Heart className="w-5 h-5 fill-current" />
                 </div>
                 <div>
-                  <h2 className="text-xl font-bold text-white">Saved Wishlist Items</h2>
-                  <p className="text-xs text-slate-400">
-                    {wishlistIds.length} {wishlistIds.length === 1 ? 'item' : 'items'} saved for quick access
+                  <h2 className="text-xl font-bold text-zinc-950">Saved Items</h2>
+                  <p className="text-xs text-zinc-500">
+                    {wishlistIds.length} {wishlistIds.length === 1 ? 'item' : 'items'} saved
                   </p>
                 </div>
               </div>
               <button
                 onClick={() => setActiveTab('marketplace')}
-                className="inline-flex items-center space-x-1.5 text-xs font-semibold text-slate-400 hover:text-white bg-slate-900 border border-slate-800 px-3.5 py-2 rounded-xl transition"
+                className="inline-flex items-center space-x-1.5 text-xs font-medium text-zinc-700 hover:text-zinc-950 bg-white border border-zinc-200 px-3.5 py-2 rounded-lg transition cursor-pointer"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Back to Marketplace</span>
               </button>
             </div>
             {products.filter((p) => wishlistIds.includes(p.id)).length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
                 {products
                   .filter((p) => wishlistIds.includes(p.id))
                   .map((product) => (
@@ -583,15 +576,15 @@ export default function App() {
                   ))}
               </div>
             ) : (
-              <div className="text-center py-16 bg-slate-900/40 rounded-3xl border border-slate-800 space-y-3">
-                <Heart className="w-12 h-12 text-slate-600 mx-auto" />
-                <h3 className="text-lg font-bold text-white">Your Wishlist is Empty</h3>
-                <p className="text-xs text-slate-400 max-w-sm mx-auto">
-                  Save listings you are interested in by tapping the heart icon on any campus marketplace item.
+              <div className="text-center py-16 bg-white rounded-2xl border border-zinc-200 space-y-3">
+                <Heart className="w-10 h-10 text-zinc-300 mx-auto" />
+                <h3 className="text-base font-semibold text-zinc-900">No saved items yet</h3>
+                <p className="text-xs text-zinc-500 max-w-sm mx-auto">
+                  Tap the heart icon on any listing to save it here for quick access.
                 </p>
                 <button
                   onClick={() => setActiveTab('marketplace')}
-                  className="bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs px-5 py-2.5 rounded-xl transition shadow-lg mt-2 inline-flex items-center space-x-1.5"
+                  className="bg-zinc-900 hover:bg-zinc-800 text-white font-medium text-xs px-4 py-2 rounded-lg transition-colors mt-2 inline-flex items-center space-x-1.5 cursor-pointer"
                 >
                   <ShoppingBag className="w-4 h-4" />
                   <span>Browse Marketplace</span>
@@ -604,26 +597,26 @@ export default function App() {
         {/* My Listings View */}
         {activeTab === 'my_listings' && (
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between border-b border-zinc-200 pb-5">
               <div className="flex items-center space-x-3">
-                <div className="p-2.5 rounded-2xl bg-indigo-500/20 text-indigo-400 border border-indigo-500/30">
+                <div className="p-2 rounded-xl bg-zinc-100 text-zinc-800 border border-zinc-200">
                   <PackageOpen className="w-5 h-5" />
                 </div>
                 <div>
-                  <h2 className="text-xl font-bold text-white">My Listed Items</h2>
-                  <p className="text-xs text-slate-400">Manage and track your campus marketplace postings</p>
+                  <h2 className="text-xl font-bold text-zinc-950">My Listings</h2>
+                  <p className="text-xs text-zinc-500">Manage items you have posted on CampusMart</p>
                 </div>
               </div>
               <button
                 onClick={() => setShowCreateModal(true)}
-                className="bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs px-4 py-2 rounded-xl transition shadow-lg inline-flex items-center space-x-1.5"
+                className="bg-zinc-900 hover:bg-zinc-800 text-white font-medium text-xs px-4 py-2 rounded-lg transition-colors inline-flex items-center space-x-1.5 cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
-                <span>Post New Item</span>
+                <span>List New Item</span>
               </button>
             </div>
             {products.filter((p) => p.sellerId === user.id).length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
                 {products
                   .filter((p) => p.sellerId === user.id)
                   .map((product) => (
@@ -640,18 +633,18 @@ export default function App() {
                   ))}
               </div>
             ) : (
-              <div className="text-center py-16 bg-slate-900/40 rounded-3xl border border-slate-800 space-y-3">
-                <PackageOpen className="w-12 h-12 text-slate-600 mx-auto" />
-                <h3 className="text-lg font-bold text-white">No Listings Posted Yet</h3>
-                <p className="text-xs text-slate-400 max-w-sm mx-auto">
-                  Have textbooks, calculators, cycles, or notes you no longer need? List them on CampusMart in seconds!
+              <div className="text-center py-16 bg-white rounded-2xl border border-zinc-200 space-y-3">
+                <PackageOpen className="w-10 h-10 text-zinc-300 mx-auto" />
+                <h3 className="text-base font-semibold text-zinc-900">No listings posted yet</h3>
+                <p className="text-xs text-zinc-500 max-w-sm mx-auto">
+                  Have textbooks, calculators, cycles, or notes you no longer need? Post them for fellow students.
                 </p>
                 <button
                   onClick={() => setShowCreateModal(true)}
-                  className="bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs px-5 py-2.5 rounded-xl transition shadow-lg mt-2 inline-flex items-center space-x-1.5"
+                  className="bg-zinc-900 hover:bg-zinc-800 text-white font-medium text-xs px-4 py-2 rounded-lg transition-colors mt-2 inline-flex items-center space-x-1.5 cursor-pointer"
                 >
                   <Plus className="w-4 h-4" />
-                  <span>Post Item Now</span>
+                  <span>List an Item</span>
                 </button>
               </div>
             )}
@@ -659,13 +652,11 @@ export default function App() {
         )}
       </main>
 
-      {/* Floating 24/7 Gemini AI Assistant */}
-
+      {/* Campus Helper Chat Widget */}
       <AIChatBot onSearchCampus={handleAiSmartSearch} isOpen={isAIChatOpen} onOpenChange={setIsAIChatOpen} />
 
       {/* Modals & Drawers */}
       {selectedProduct && (
-
         <ProductDetailModal
           product={selectedProduct}
           currentUser={user}
@@ -676,7 +667,6 @@ export default function App() {
         />
       )}
       {showCreateModal && (
-
         <CreateListingModal
           currentUser={user}
           onClose={() => setShowCreateModal(false)}
@@ -684,7 +674,6 @@ export default function App() {
         />
       )}
       {showCompareModal && (
-
         <CompareModal
           comparedProducts={products.filter((p) => comparedIds.includes(p.id))}
           onRemove={(id) => setComparedIds(comparedIds.filter((i) => i !== id))}
@@ -693,7 +682,6 @@ export default function App() {
         />
       )}
       {showAuthModal && (
-
         <AuthModal
           onClose={() => setShowAuthModal(false)}
           onLoginSuccess={(loggedUser) => setUser(loggedUser)}
@@ -716,12 +704,12 @@ export default function App() {
       />
 
       {/* Footer */}
-      <footer className="border-t border-slate-800 bg-slate-900 py-6 text-center text-xs text-slate-500">
-        <p className="font-semibold text-slate-400">
-          CampusMart AI © 2026 • Verified College Student Marketplace Platform
+      <footer className="border-t border-zinc-200 bg-white py-6 text-center text-xs text-zinc-500">
+        <p className="font-medium text-zinc-700">
+          CampusMart © 2026 • Verified Student Marketplace
         </p>
-        <p className="text-[11px] text-slate-600 mt-1">
-          Zero Commission • Campus Pickup Verified • Powered by Google Gemini AI
+        <p className="text-[11px] text-zinc-400 mt-1">
+          Zero Commission • Safe On-Campus Pickups
         </p>
       </footer>
     </div>

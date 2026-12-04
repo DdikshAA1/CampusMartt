@@ -106,39 +106,39 @@ export const LostAndFound: React.FC<LostAndFoundProps> = ({
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
       {/* Top Banner */}
-      <div className="bg-gradient-to-r from-amber-900 via-slate-900 to-rose-900 rounded-3xl p-6 sm:p-8 border border-amber-500/30 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
-        <div className="space-y-2 text-center md:text-left">
-          <div className="inline-flex items-center space-x-2 bg-amber-500/20 text-amber-300 px-3 py-1 rounded-full text-xs font-semibold border border-amber-500/40">
+      <div className="border-b border-zinc-200 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div className="space-y-2">
+          <div className="inline-flex items-center space-x-1.5 bg-amber-50 text-amber-800 px-2.5 py-1 rounded-md text-xs font-medium border border-amber-200">
             <HelpCircle className="w-3.5 h-3.5" />
-            <span>Campus Recovery & Lost Item Matching</span>
+            <span>Campus Recovery & Matching</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-            Campus Lost & Found Hub
+          <h2 className="text-2xl font-bold tracking-tight">
+            Campus Lost & Found
           </h2>
-          <p className="text-xs sm:text-sm text-slate-300 max-w-xl">
-            Lost a wallet, ID card, earbuds, or keys? Report it instantly. AI matches lost descriptions against items found across campus.
+          <p className="text-sm text-zinc-500 max-w-xl">
+            Lost an ID card, wallet, earbuds, or keys? Report it or match found descriptions across campus buildings.
           </p>
         </div>
 
         <button
           onClick={() => setShowReportModal(true)}
-          className="bg-gradient-to-r from-amber-600 to-rose-600 hover:from-amber-500 hover:to-rose-500 text-white font-bold px-5 py-3 rounded-2xl text-xs sm:text-sm flex items-center space-x-2 shadow-lg shrink-0 transition"
+          className="bg-zinc-900 hover:bg-zinc-800 text-white font-medium px-4 py-2.5 rounded-xl text-sm flex items-center space-x-2 shrink-0 transition-colors cursor-pointer"
         >
           <Plus className="w-4 h-4" />
-          <span>Report Lost / Found Item</span>
+          <span>Report Item</span>
         </button>
       </div>
 
       {/* Filter Bar */}
-      <div className="bg-slate-800/90 p-4 rounded-2xl border border-slate-700/80 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div className="bg-white p-4 rounded-2xl border border-zinc-200 flex flex-col sm:flex-row items-center justify-between gap-3">
         <div className="relative flex-1 w-full">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
+          <Search className="w-4 h-4 text-zinc-500 absolute left-3 top-3" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search lost or found items by keyword or location..."
-            className="w-full bg-slate-900 text-sm text-white rounded-xl pl-9 pr-3 py-2 border border-slate-700 focus:outline-none focus:border-indigo-500"
+            className="w-full bg-white text-sm text-zinc-900 rounded-xl pl-9 pr-3 py-2 border border-zinc-200 focus:outline-none focus:border-zinc-900"
           />
         </div>
 
@@ -153,8 +153,8 @@ export const LostAndFound: React.FC<LostAndFoundProps> = ({
                     ? 'bg-rose-600 text-white'
                     : type === 'Found'
                     ? 'bg-emerald-600 text-white'
-                    : 'bg-indigo-600 text-white'
-                  : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-700'
+                    : 'bg-zinc-900 text-white'
+                  : 'bg-white text-zinc-500 hover:text-zinc-950 border border-zinc-200'
               }`}
             >
               {type} Items
@@ -165,15 +165,15 @@ export const LostAndFound: React.FC<LostAndFoundProps> = ({
 
       {/* AI Match Notification Overlay */}
       {aiMatchResults.length > 0 && (
-        <div className="bg-gradient-to-r from-indigo-950 to-slate-900 border border-indigo-500/50 p-4 rounded-2xl text-xs space-y-2">
+        <div className="bg-teal-50 border border-teal-200 p-4 rounded-xl text-xs space-y-2">
           <div className="flex items-center justify-between">
-            <span className="font-bold text-cyan-300 flex items-center space-x-1.5">
-              <Sparkles className="w-4 h-4 text-cyan-400" />
+            <span className="font-bold text-teal-800 flex items-center space-x-1.5">
+              <Sparkles className="w-4 h-4 text-teal-700" />
               <span>AI Matching Results ({aiMatchResults.length} Possible Matches Found)</span>
             </span>
             <button
               onClick={() => setAiMatchResults([])}
-              className="text-slate-400 hover:text-white"
+              className="text-zinc-500 hover:text-zinc-950"
             >
               <X className="w-4 h-4" />
             </button>
@@ -186,14 +186,14 @@ export const LostAndFound: React.FC<LostAndFoundProps> = ({
               return (
                 <div
                   key={m.itemId}
-                  className="bg-slate-800 p-3 rounded-xl border border-slate-700 flex items-center justify-between"
+                  className="bg-zinc-100 p-3 rounded-xl border border-zinc-200 flex items-center justify-between"
                 >
                   <div>
-                    <p className="font-semibold text-white">{matchedItem.title}</p>
-                    <p className="text-[11px] text-emerald-400 font-medium">
+                    <p className="font-semibold text-zinc-900">{matchedItem.title}</p>
+                    <p className="text-[11px] text-emerald-700 font-medium">
                       Match Confidence: {m.matchConfidence}%
                     </p>
-                    <p className="text-[10px] text-slate-400 mt-0.5">{m.reason}</p>
+                    <p className="text-[10px] text-zinc-500 mt-0.5">{m.reason}</p>
                   </div>
                   <a
                     href={`tel:${matchedItem.contactPhone}`}
@@ -213,36 +213,36 @@ export const LostAndFound: React.FC<LostAndFoundProps> = ({
         {filtered.map((item) => (
           <div
             key={item.id}
-            className="bg-slate-800/90 rounded-2xl border border-slate-700/80 hover:border-amber-500/60 p-5 space-y-4 shadow-md hover:shadow-xl transition flex flex-col justify-between"
+            className="bg-white rounded-2xl border border-zinc-200 hover:border-amber-200 p-5 space-y-4 shadow-md hover:shadow-xl transition flex flex-col justify-between"
           >
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <span
                   className={`text-[10px] font-bold px-2.5 py-0.5 rounded-md border ${
                     item.type === 'Lost'
-                      ? 'bg-rose-500/20 text-rose-300 border-rose-500/40'
-                      : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+                      ? 'bg-rose-50 text-rose-800 border-rose-200'
+                      : 'bg-emerald-50 text-emerald-800 border-emerald-200'
                   }`}
                 >
                   {item.type.toUpperCase()}
                 </span>
 
-                <span className="text-[11px] text-slate-400 font-medium">{item.date}</span>
+                <span className="text-[11px] text-zinc-500 font-medium">{item.date}</span>
               </div>
 
-              <h3 className="font-bold text-base text-white">{item.title}</h3>
+              <h3 className="font-bold text-base text-zinc-900">{item.title}</h3>
 
-              <p className="text-xs text-slate-300 leading-relaxed line-clamp-3">
+              <p className="text-xs text-zinc-600 leading-relaxed line-clamp-3">
                 {item.description}
               </p>
 
-              <div className="space-y-1 text-xs text-slate-300 pt-1">
-                <div className="flex items-center space-x-1.5 text-amber-300">
+              <div className="space-y-1 text-xs text-zinc-600 pt-1">
+                <div className="flex items-center space-x-1.5 text-amber-800">
                   <MapPin className="w-3.5 h-3.5 shrink-0" />
                   <span className="truncate">{item.location}</span>
                 </div>
-                <div className="flex items-center space-x-1.5 text-slate-400">
-                  <span className="font-semibold text-slate-200">Contact:</span>
+                <div className="flex items-center space-x-1.5 text-zinc-500">
+                  <span className="font-semibold text-zinc-800">Contact:</span>
                   <span>
                     {item.contactName} ({item.contactPhone})
                   </span>
@@ -250,13 +250,13 @@ export const LostAndFound: React.FC<LostAndFoundProps> = ({
               </div>
             </div>
 
-            <div className="pt-3 border-t border-slate-700/60 flex items-center gap-2">
+            <div className="pt-3 border-t border-zinc-200 flex items-center gap-2">
               <button
                 onClick={() => handleRunAiMatch(item)}
                 disabled={isAiMatching}
-                className="flex-1 bg-indigo-950 hover:bg-indigo-900 border border-indigo-700/60 text-indigo-200 text-xs font-semibold py-2 rounded-xl transition flex items-center justify-center space-x-1"
+                className="flex-1 bg-zinc-100 hover:bg-zinc-200 border border-teal-200 text-zinc-800 text-xs font-semibold py-2 rounded-xl transition flex items-center justify-center space-x-1"
               >
-                <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
+                <Sparkles className="w-3.5 h-3.5 text-teal-700" />
                 <span>{isAiMatching ? 'Matching...' : 'AI Auto-Match'}</span>
               </button>
 
@@ -274,16 +274,16 @@ export const LostAndFound: React.FC<LostAndFoundProps> = ({
 
       {/* Report Modal */}
       {showReportModal && (
-        <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-slate-700 rounded-3xl max-w-md w-full p-6 text-slate-100 shadow-2xl relative">
+        <div className="fixed inset-0 z-50 bg-zinc-950/45 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white border border-zinc-200 rounded-2xl max-w-md w-full p-6 text-zinc-900 shadow-xl relative">
             <button
               onClick={() => setShowReportModal(false)}
-              className="absolute top-4 right-4 text-slate-400 hover:text-white bg-slate-800 p-2 rounded-full"
+              className="absolute top-4 right-4 text-zinc-500 hover:text-zinc-950 bg-zinc-100 p-2 rounded-full"
             >
               <X className="w-5 h-5" />
             </button>
 
-            <h3 className="text-lg font-bold text-white mb-4">Report Lost / Found Item</h3>
+            <h3 className="text-lg font-bold text-zinc-900 mb-4">Report Lost / Found Item</h3>
 
             <form onSubmit={handleReportSubmit} className="space-y-3 text-xs">
               <div className="flex gap-2">
@@ -293,7 +293,7 @@ export const LostAndFound: React.FC<LostAndFoundProps> = ({
                   className={`flex-1 py-2 font-bold rounded-xl border transition ${
                     reportType === 'Lost'
                       ? 'bg-rose-600 border-rose-500 text-white'
-                      : 'bg-slate-800 border-slate-700 text-slate-400'
+                      : 'bg-zinc-100 border-zinc-200 text-zinc-500'
                   }`}
                 >
                   I Lost Something
@@ -303,8 +303,8 @@ export const LostAndFound: React.FC<LostAndFoundProps> = ({
                   onClick={() => setReportType('Found')}
                   className={`flex-1 py-2 font-bold rounded-xl border transition ${
                     reportType === 'Found'
-                      ? 'bg-emerald-600 border-emerald-500 text-white'
-                      : 'bg-slate-800 border-slate-700 text-slate-400'
+                      ? 'bg-emerald-600 border-emerald-600 text-white'
+                      : 'bg-zinc-100 border-zinc-200 text-zinc-500'
                   }`}
                 >
                   I Found Something
@@ -312,47 +312,47 @@ export const LostAndFound: React.FC<LostAndFoundProps> = ({
               </div>
 
               <div>
-                <label className="block text-slate-300 font-semibold mb-1">Item Title *</label>
+                <label className="block text-zinc-600 font-semibold mb-1">Item Title *</label>
                 <input
                   type="text"
                   required
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="e.g. Boat Airdopes Black Case / Fastrack Wallet"
-                  className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none"
+                  className="w-full bg-zinc-100 border border-zinc-200 rounded-xl px-3 py-2 text-zinc-900 focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-slate-300 font-semibold mb-1">Campus Location *</label>
+                <label className="block text-zinc-600 font-semibold mb-1">Campus Location *</label>
                 <input
                   type="text"
                   required
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
                   placeholder="e.g. Central Library 2nd Floor / Canteen"
-                  className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none"
+                  className="w-full bg-zinc-100 border border-zinc-200 rounded-xl px-3 py-2 text-zinc-900 focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-slate-300 font-semibold mb-1">Contact Phone</label>
+                <label className="block text-zinc-600 font-semibold mb-1">Contact Phone</label>
                 <input
                   type="text"
                   value={contactPhone}
                   onChange={(e) => setContactPhone(e.target.value)}
-                  className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none"
+                  className="w-full bg-zinc-100 border border-zinc-200 rounded-xl px-3 py-2 text-zinc-900 focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-slate-300 font-semibold mb-1">Description</label>
+                <label className="block text-zinc-600 font-semibold mb-1">Description</label>
                 <textarea
                   rows={3}
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Distinct markings, contents, exact time..."
-                  className="w-full bg-slate-800 border border-slate-700 rounded-xl p-3 text-white focus:outline-none"
+                  className="w-full bg-zinc-100 border border-zinc-200 rounded-xl p-3 text-zinc-900 focus:outline-none"
                 />
               </div>
 
@@ -360,7 +360,7 @@ export const LostAndFound: React.FC<LostAndFoundProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowReportModal(false)}
-                  className="px-4 py-2 text-slate-400"
+                  className="px-4 py-2 text-zinc-500"
                 >
                   Cancel
                 </button>

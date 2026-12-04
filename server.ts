@@ -25,27 +25,13 @@ function getGeminiClient() {
 
   const apiKey = process.env.GEMINI_API_KEY;
 
-  if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') {
+  if (!apiKey || apiKey === 'MY_GEMINI_API_KEY' || apiKey === 'your_gemini_api_key_here') {
 
     return null;
 
   }
 
-  return new GoogleGenAI({
-
-    apiKey,
-
-    httpOptions: {
-
-      headers: {
-
-        'User-Agent': 'aistudio-build',
-
-      },
-
-    },
-
-  });
+  return new GoogleGenAI({ apiKey });
 
 }
 

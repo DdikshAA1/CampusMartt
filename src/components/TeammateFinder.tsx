@@ -106,36 +106,36 @@ export const TeammateFinder: React.FC<TeammateFinderProps> = ({
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
       {/* Top Banner */}
-      <div className="bg-gradient-to-r from-cyan-900 via-slate-900 to-blue-900 rounded-3xl p-6 sm:p-8 border border-cyan-500/30 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
-        <div className="space-y-2 text-center md:text-left">
-          <div className="inline-flex items-center space-x-2 bg-cyan-500/20 text-cyan-300 px-3 py-1 rounded-full text-xs font-semibold border border-cyan-500/40">
+      <div className="border-b border-zinc-200 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div className="space-y-2">
+          <div className="inline-flex items-center space-x-1.5 bg-teal-50 text-teal-800 px-2.5 py-1 rounded-md text-xs font-medium border border-zinc-200">
             <Code2 className="w-3.5 h-3.5" />
-            <span>AI Project & Hackathon Teammate Matcher</span>
+            <span>Hackathon & Project Teams</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-            Build Your Hackathon Winning Team
+          <h2 className="text-2xl font-bold tracking-tight">
+            Build Your Project Team
           </h2>
-          <p className="text-xs sm:text-sm text-slate-300 max-w-xl">
-            Match with developers, ML engineers, UI designers, and hardware geeks across departments for college hackathons and coursework projects.
+          <p className="text-sm text-zinc-500 max-w-xl">
+            Connect with developers, ML engineers, UI designers, and builders across departments for hackathons and coursework.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
           <button
             onClick={handleAiTeammateMatchmaker}
             disabled={isAiMatching}
-            className="bg-indigo-950 hover:bg-indigo-900 border border-indigo-500/50 text-indigo-200 font-bold px-4 py-3 rounded-2xl text-xs sm:text-sm flex items-center space-x-2 shadow transition"
+            className="bg-zinc-100 hover:bg-zinc-200 border border-zinc-200 text-zinc-800 font-medium px-4 py-2.5 rounded-xl text-sm flex items-center space-x-2 transition-colors cursor-pointer"
           >
-            <Sparkles className="w-4 h-4 text-cyan-400" />
-            <span>{isAiMatching ? 'Matching...' : 'AI Teammate Matcher'}</span>
+            <Sparkles className="w-4 h-4 text-teal-700" />
+            <span>{isAiMatching ? 'Matching...' : 'Smart Match'}</span>
           </button>
 
           <button
             onClick={() => setShowPostModal(true)}
-            className="bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-bold px-5 py-3 rounded-2xl text-xs sm:text-sm flex items-center space-x-2 shadow-lg transition"
+            className="bg-zinc-900 hover:bg-zinc-800 text-white font-medium px-4 py-2.5 rounded-xl text-sm flex items-center space-x-2 transition-colors cursor-pointer"
           >
             <Plus className="w-4 h-4" />
-            <span>Post Teammate Request</span>
+            <span>Post Request</span>
           </button>
         </div>
       </div>
@@ -145,7 +145,7 @@ export const TeammateFinder: React.FC<TeammateFinderProps> = ({
         {profiles.map((item) => (
           <div
             key={item.id}
-            className="bg-slate-800/90 rounded-2xl border border-slate-700/80 hover:border-cyan-500/60 p-6 space-y-4 shadow-md hover:shadow-xl transition flex flex-col justify-between"
+            className="bg-white rounded-2xl border border-zinc-200 hover:border-zinc-300 p-6 space-y-4 shadow-md hover:shadow-xl transition flex flex-col justify-between"
           >
             <div className="space-y-3">
               <div className="flex items-start justify-between">
@@ -153,21 +153,21 @@ export const TeammateFinder: React.FC<TeammateFinderProps> = ({
                   <img
                     src={item.studentAvatar}
                     alt={item.studentName}
-                    className="w-12 h-12 rounded-full object-cover border-2 border-cyan-500"
+                    className="w-12 h-12 rounded-full object-cover border-2 border-zinc-900"
                   />
                   <div>
                     <div className="flex items-center space-x-1.5">
-                      <h3 className="font-bold text-base text-white">{item.studentName}</h3>
-                      <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                      <h3 className="font-bold text-base text-zinc-900">{item.studentName}</h3>
+                      <ShieldCheck className="w-4 h-4 text-emerald-700" />
                     </div>
-                    <p className="text-xs text-cyan-300">
+                    <p className="text-xs text-teal-800">
                       {item.branch} • {item.semester}
                     </p>
                   </div>
                 </div>
 
                 {item.matchScore && (
-                  <div className="bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 px-3 py-1 rounded-xl text-center">
+                  <div className="bg-emerald-50 border border-emerald-200 text-emerald-800 px-3 py-1 rounded-xl text-center">
                     <p className="text-xs font-black">{item.matchScore}%</p>
                     <p className="text-[9px] font-semibold">Match Score</p>
                   </div>
@@ -175,29 +175,29 @@ export const TeammateFinder: React.FC<TeammateFinderProps> = ({
               </div>
 
               {/* Goal & Looking For */}
-              <div className="bg-slate-950/60 p-3.5 rounded-xl border border-slate-800 space-y-1">
+              <div className="bg-zinc-100 p-3.5 rounded-xl border border-zinc-200 space-y-1">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-bold text-amber-300">{item.projectGoal}</span>
-                  <span className="text-[10px] bg-indigo-500/20 text-indigo-300 px-2 py-0.5 rounded border border-indigo-500/30">
+                  <span className="font-bold text-amber-800">{item.projectGoal}</span>
+                  <span className="text-[10px] bg-teal-50 text-teal-800 px-2 py-0.5 rounded border border-zinc-200">
                     {item.hackathonExperience}
                   </span>
                 </div>
-                <p className="text-xs text-slate-200 font-semibold">
+                <p className="text-xs text-zinc-800 font-semibold">
                   Looking for:{' '}
-                  <span className="text-cyan-300 font-normal">{item.lookingForRole}</span>
+                  <span className="text-teal-800 font-normal">{item.lookingForRole}</span>
                 </p>
               </div>
 
-              <p className="text-xs text-slate-300 leading-relaxed">{item.bio}</p>
+              <p className="text-xs text-zinc-600 leading-relaxed">{item.bio}</p>
 
               {/* Skills tags */}
               <div className="space-y-1 pt-1">
-                <p className="text-[10px] text-slate-400 font-semibold uppercase">Core Skills</p>
+                <p className="text-[10px] text-zinc-500 font-semibold uppercase">Core Skills</p>
                 <div className="flex flex-wrap gap-1.5">
                   {item.skills.map((s) => (
                     <span
                       key={s}
-                      className="bg-cyan-950/60 text-cyan-300 text-[10px] font-mono px-2 py-0.5 rounded border border-cyan-700/50"
+                      className="bg-sky-50 text-teal-800 text-[10px] font-mono px-2 py-0.5 rounded border border-zinc-200"
                     >
                       {s}
                     </span>
@@ -206,12 +206,12 @@ export const TeammateFinder: React.FC<TeammateFinderProps> = ({
               </div>
             </div>
 
-            <div className="pt-3 border-t border-slate-700/60 flex items-center justify-between text-xs">
-              <span className="text-slate-400">{item.availableHoursPerWeek} hrs/week available</span>
+            <div className="pt-3 border-t border-zinc-200 flex items-center justify-between text-xs">
+              <span className="text-zinc-500">{item.availableHoursPerWeek} hrs/week available</span>
 
               <button
                 onClick={() => onOpenChat(item.studentId)}
-                className="bg-cyan-600 hover:bg-cyan-500 text-white font-bold px-4 py-2 rounded-xl transition flex items-center space-x-1.5 shadow"
+                className="bg-zinc-900 hover:bg-zinc-800 text-white font-bold px-4 py-2 rounded-xl transition flex items-center space-x-1.5 shadow"
               >
                 <MessageSquare className="w-3.5 h-3.5" />
                 <span>Recruit / Chat</span>
@@ -223,70 +223,70 @@ export const TeammateFinder: React.FC<TeammateFinderProps> = ({
 
       {/* Post Modal */}
       {showPostModal && (
-        <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-slate-700 rounded-3xl max-w-md w-full p-6 text-slate-100 shadow-2xl relative">
+        <div className="fixed inset-0 z-50 bg-zinc-950/45 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white border border-zinc-200 rounded-2xl max-w-md w-full p-6 text-zinc-900 shadow-xl relative">
             <button
               onClick={() => setShowPostModal(false)}
-              className="absolute top-4 right-4 text-slate-400 hover:text-white bg-slate-800 p-2 rounded-full"
+              className="absolute top-4 right-4 text-zinc-500 hover:text-zinc-950 bg-zinc-100 p-2 rounded-full"
             >
               <X className="w-5 h-5" />
             </button>
 
-            <h3 className="text-lg font-bold text-white mb-4">Post Teammate Request</h3>
+            <h3 className="text-lg font-bold text-zinc-900 mb-4">Post Teammate Request</h3>
 
             <form onSubmit={handleCreateRequest} className="space-y-3 text-xs">
               <div>
-                <label className="block text-slate-300 font-semibold mb-1">Project / Hackathon Title *</label>
+                <label className="block text-zinc-600 font-semibold mb-1">Project / Hackathon Title *</label>
                 <input
                   type="text"
                   required
                   value={projectGoal}
                   onChange={(e) => setProjectGoal(e.target.value)}
                   placeholder="e.g. HackCampus 2026 AI Track"
-                  className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none"
+                  className="w-full bg-zinc-100 border border-zinc-200 rounded-xl px-3 py-2 text-zinc-900 focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-slate-300 font-semibold mb-1">Role Needed *</label>
+                <label className="block text-zinc-600 font-semibold mb-1">Role Needed *</label>
                 <input
                   type="text"
                   required
                   value={lookingForRole}
                   onChange={(e) => setLookingForRole(e.target.value)}
                   placeholder="e.g. Full Stack Developer (React)"
-                  className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none"
+                  className="w-full bg-zinc-100 border border-zinc-200 rounded-xl px-3 py-2 text-zinc-900 focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-slate-300 font-semibold mb-1">Required Skills (Comma separated)</label>
+                <label className="block text-zinc-600 font-semibold mb-1">Required Skills (Comma separated)</label>
                 <input
                   type="text"
                   value={skillsStr}
                   onChange={(e) => setSkillsStr(e.target.value)}
                   placeholder="React, Tailwind, Gemini API"
-                  className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none"
+                  className="w-full bg-zinc-100 border border-zinc-200 rounded-xl px-3 py-2 text-zinc-900 focus:outline-none"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block text-slate-300 font-semibold mb-1">Hours / Week</label>
+                  <label className="block text-zinc-600 font-semibold mb-1">Hours / Week</label>
                   <input
                     type="number"
                     value={hours}
                     onChange={(e) => setHours(Number(e.target.value))}
-                    className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none"
+                    className="w-full bg-zinc-100 border border-zinc-200 rounded-xl px-3 py-2 text-zinc-900 focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-slate-300 font-semibold mb-1">Experience Level</label>
+                  <label className="block text-zinc-600 font-semibold mb-1">Experience Level</label>
                   <select
                     value={experience}
                     onChange={(e) => setExperience(e.target.value as any)}
-                    className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none"
+                    className="w-full bg-zinc-100 border border-zinc-200 rounded-xl px-3 py-2 text-zinc-900 focus:outline-none"
                   >
                     <option value="Beginner">Beginner</option>
                     <option value="Intermediate">Intermediate</option>
@@ -296,12 +296,12 @@ export const TeammateFinder: React.FC<TeammateFinderProps> = ({
               </div>
 
               <div>
-                <label className="block text-slate-300 font-semibold mb-1">Short Pitch</label>
+                <label className="block text-zinc-600 font-semibold mb-1">Short Pitch</label>
                 <textarea
                   rows={3}
                   value={bio}
                   onChange={(e) => setBio(e.target.value)}
-                  className="w-full bg-slate-800 border border-slate-700 rounded-xl p-3 text-white focus:outline-none"
+                  className="w-full bg-zinc-100 border border-zinc-200 rounded-xl p-3 text-zinc-900 focus:outline-none"
                 />
               </div>
 
@@ -309,13 +309,13 @@ export const TeammateFinder: React.FC<TeammateFinderProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowPostModal(false)}
-                  className="px-4 py-2 text-slate-400"
+                  className="px-4 py-2 text-zinc-500"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="bg-cyan-600 hover:bg-cyan-500 text-white font-bold px-5 py-2 rounded-xl"
+                  className="bg-zinc-900 hover:bg-zinc-800 text-white font-bold px-5 py-2 rounded-xl"
                 >
                   Post Request
                 </button>

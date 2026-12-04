@@ -67,24 +67,24 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onClose, onLoginSuccess })
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
-      <div className="bg-slate-900 border border-indigo-500/40 rounded-3xl max-w-md w-full p-6 text-slate-100 shadow-2xl relative animate-in fade-in zoom-in duration-200">
+    <div className="fixed inset-0 z-50 bg-zinc-950/45 backdrop-blur-xs flex items-center justify-center p-4">
+      <div className="bg-white border border-zinc-200 rounded-2xl max-w-md w-full p-6 text-zinc-900 shadow-xl relative animate-in fade-in zoom-in duration-200">
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 text-slate-400 hover:text-white bg-slate-800 p-2 rounded-full"
+          className="absolute top-4 right-4 text-zinc-500 hover:text-zinc-950 bg-zinc-100 p-2 rounded-full"
         >
           <X className="w-5 h-5" />
         </button>
 
         {/* Title */}
         <div className="text-center space-y-2 mb-6">
-          <div className="w-12 h-12 rounded-2xl bg-indigo-600/20 border border-indigo-500/40 flex items-center justify-center mx-auto text-indigo-400">
+          <div className="w-12 h-12 rounded-2xl bg-zinc-100 border border-zinc-200 flex items-center justify-center mx-auto text-teal-700">
             <GraduationCap className="w-6 h-6" />
           </div>
-          <h3 className="text-xl font-bold text-white">
+          <h3 className="text-xl font-bold text-zinc-900">
             {isRegistering ? 'Verified Student Registration' : 'Student Login Portal'}
           </h3>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-zinc-500">
             Exclusive to verified college students & campus staff
           </p>
         </div>
@@ -92,14 +92,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onClose, onLoginSuccess })
         {step === 'credentials' ? (
           <form onSubmit={handleCredentialsSubmit} className="space-y-3.5 text-xs">
             {/* Role Select */}
-            <div className="flex bg-slate-800 p-1 rounded-xl border border-slate-700">
+            <div className="flex bg-zinc-100 p-1 rounded-xl border border-zinc-200">
               <button
                 type="button"
                 onClick={() => setRole('student')}
                 className={`flex-1 py-1.5 font-bold rounded-lg transition ${
                   role === 'student'
-                    ? 'bg-indigo-600 text-white'
-                    : 'text-slate-400 hover:text-white'
+                    ? 'bg-zinc-900 text-white'
+                    : 'text-zinc-500 hover:text-zinc-950'
                 }`}
               >
                 Student Account
@@ -108,7 +108,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onClose, onLoginSuccess })
                 type="button"
                 onClick={() => setRole('admin')}
                 className={`flex-1 py-1.5 font-bold rounded-lg transition ${
-                  role === 'admin' ? 'bg-rose-600 text-white' : 'text-slate-400 hover:text-white'
+                  role === 'admin' ? 'bg-rose-600 text-white' : 'text-zinc-500 hover:text-zinc-950'
                 }`}
               >
                 Campus Moderator
@@ -117,29 +117,29 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onClose, onLoginSuccess })
 
             {isRegistering && (
               <div>
-                <label className="block text-slate-300 font-semibold mb-1">Full Name</label>
+                <label className="block text-zinc-600 font-semibold mb-1">Full Name</label>
                 <input
                   type="text"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2 text-white focus:outline-none focus:border-indigo-500"
+                  className="w-full bg-zinc-100 border border-zinc-200 rounded-xl px-3.5 py-2 text-zinc-900 focus:outline-none focus:border-zinc-900"
                 />
               </div>
             )}
 
             <div>
-              <label className="block text-slate-300 font-semibold mb-1">College Email Address *</label>
+              <label className="block text-zinc-600 font-semibold mb-1">College Email Address *</label>
               <input
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="student@campus.edu or rollno@iit.ac.in"
-                className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2 text-white focus:outline-none focus:border-indigo-500"
+                className="w-full bg-zinc-100 border border-zinc-200 rounded-xl px-3.5 py-2 text-zinc-900 focus:outline-none focus:border-zinc-900"
               />
-              <p className="text-[10px] text-indigo-300 mt-1 flex items-center space-x-1">
-                <ShieldCheck className="w-3 h-3 text-emerald-400" />
+              <p className="text-[10px] text-teal-800 mt-1 flex items-center space-x-1">
+                <ShieldCheck className="w-3 h-3 text-emerald-700" />
                 <span>Requires official domain for buyer & seller verification</span>
               </p>
             </div>
@@ -148,22 +148,22 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onClose, onLoginSuccess })
               <>
                 <div className="grid grid-cols-2 gap-2">
                   <div>
-                    <label className="block text-slate-300 font-semibold mb-1">Department</label>
+                    <label className="block text-zinc-600 font-semibold mb-1">Department</label>
                     <input
                       type="text"
                       value={department}
                       onChange={(e) => setDepartment(e.target.value)}
-                      className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none"
+                      className="w-full bg-zinc-100 border border-zinc-200 rounded-xl px-3 py-2 text-zinc-900 focus:outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-slate-300 font-semibold mb-1">Semester</label>
+                    <label className="block text-zinc-600 font-semibold mb-1">Semester</label>
                     <input
                       type="text"
                       value={semester}
                       onChange={(e) => setSemester(e.target.value)}
-                      className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none"
+                      className="w-full bg-zinc-100 border border-zinc-200 rounded-xl px-3 py-2 text-zinc-900 focus:outline-none"
                     />
                   </div>
                 </div>
@@ -172,7 +172,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onClose, onLoginSuccess })
 
             <button
               type="submit"
-              className="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-2.5 rounded-xl text-xs transition shadow-lg mt-2 flex items-center justify-center space-x-1.5"
+              className="w-full bg-zinc-900 hover:bg-zinc-800 text-white font-bold py-2.5 rounded-xl text-xs transition shadow-lg mt-2 flex items-center justify-center space-x-1.5"
             >
               <span>Send College Verification OTP</span>
               <ArrowRight className="w-4 h-4" />
@@ -182,7 +182,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onClose, onLoginSuccess })
               <button
                 type="button"
                 onClick={() => setIsRegistering(!isRegistering)}
-                className="text-xs text-indigo-300 hover:underline"
+                className="text-xs text-teal-800 hover:underline"
               >
                 {isRegistering
                   ? 'Already have a verified account? Login'
@@ -192,13 +192,13 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onClose, onLoginSuccess })
           </form>
         ) : (
           <form onSubmit={handleVerifyOtp} className="space-y-4 text-xs">
-            <div className="bg-slate-800/80 p-3.5 rounded-2xl border border-slate-700 text-center space-y-1">
-              <p className="text-white font-semibold">OTP Code Sent to Email</p>
-              <p className="text-indigo-300 font-mono text-[11px]">{email}</p>
+            <div className="bg-zinc-50 p-3.5 rounded-2xl border border-zinc-200 text-center space-y-1">
+              <p className="text-zinc-900 font-semibold">OTP Code Sent to Email</p>
+              <p className="text-teal-800 font-mono text-[11px]">{email}</p>
             </div>
 
             <div>
-              <label className="block text-slate-300 font-semibold mb-1">
+              <label className="block text-zinc-600 font-semibold mb-1">
                 Enter 6-Digit Verification Code
               </label>
               <input
@@ -208,7 +208,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onClose, onLoginSuccess })
                 value={otp}
                 onChange={(e) => setOtp(e.target.value)}
                 placeholder="123456"
-                className="w-full text-center tracking-widest text-lg font-mono bg-slate-800 border border-slate-700 rounded-xl py-2.5 text-white focus:outline-none focus:border-indigo-500"
+                className="w-full text-center tracking-widest text-lg font-mono bg-zinc-100 border border-zinc-200 rounded-xl py-2.5 text-zinc-900 focus:outline-none focus:border-zinc-900"
               />
             </div>
 

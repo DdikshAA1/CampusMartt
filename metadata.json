@@ -1,6 +1,0 @@
-{
-  "name": "CampusMart AI",
-  "description": "Smart student marketplace for buying, selling, renting, exchanging, and donating campus items, with AI price estimates, fraud detection, roommate & teammate matching, notes marketplace, internships, events, and lost & found.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
